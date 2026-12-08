@@ -64,7 +64,6 @@ p {
 }
 
 .intro {
-  max-width: 35rem;
   margin-bottom: 1.75rem;
 }
 
@@ -158,6 +157,7 @@ a:focus-visible {
 .construction-project,
 .outboard-project,
 .tractor-project,
+.robot-project,
 .portfolio-home {
   width: min(100% - 2rem, 48rem);
   padding-block: clamp(1.5rem, 5vw, 3rem);
@@ -184,7 +184,6 @@ a:focus-visible {
 }
 
 .portfolio-header .portfolio-intro {
-  max-width: 58ch;
   margin: 0.75rem 0 0;
   color: var(--header-text);
   font-size: 1rem;
@@ -349,7 +348,6 @@ a:focus-visible {
 }
 
 .project-panel > p {
-  max-width: 62ch;
   text-wrap: pretty;
 }
 
@@ -359,7 +357,7 @@ a:focus-visible {
   gap: 0.75rem;
 }
 
-.project-media img.media,
+.project-media .media,
 .roof-photo img.media {
   height: auto;
   aspect-ratio: auto;
@@ -370,12 +368,9 @@ a:focus-visible {
 }
 
 @media (max-width: 35.99rem) {
-  .project-photos img {
-    aspect-ratio: 4 / 5;
-  }
-
-  .oxygen-project .project-photos img {
-    aspect-ratio: 4 / 3;
+  .project-photos img,
+  .roof-photo img.media {
+    max-height: min(105vw, 26rem);
   }
 }
 
