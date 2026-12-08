@@ -1,9 +1,28 @@
 :root {
   color-scheme: light;
-  background: #f7f8f6;
-  color: #202a27;
+  --page: #f5f7fb;
+  --surface: #fff;
+  --text: #19263a;
+  --muted: #46566b;
+  --line: #d3deec;
+  --wash: #e8eff8;
+  --accent: #284f88;
+  --navy: #182b47;
+  --header-text: #f8fbff;
+  --header-muted: #d1e0f5;
+  background: var(--page);
+  color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.6;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
 }
 
 * {
@@ -34,7 +53,7 @@ h2 {
 
 p {
   margin: 0.35rem 0 0;
-  color: #495953;
+  color: var(--muted);
 }
 
 .intro {
@@ -43,11 +62,11 @@ p {
 }
 
 a {
-  color: #24574c;
+  color: var(--accent);
 }
 
 a:focus-visible {
-  outline: 3px solid #24574c;
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -55,9 +74,9 @@ a:focus-visible {
   display: block;
   max-width: 32rem;
   overflow: hidden;
-  border: 1px solid #c8d3cd;
+  border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--surface);
   text-decoration: none;
 }
 
@@ -82,7 +101,7 @@ a:focus-visible {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 0.75rem;
-  background: #e4ebe7;
+  background: var(--wash);
   object-fit: contain;
 }
 
@@ -112,7 +131,7 @@ a:focus-visible {
   display: grid;
   padding: 1rem;
   place-items: center;
-  color: #41554d;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -125,11 +144,13 @@ a:focus-visible {
 section {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #c8d3cd;
+  border-top: 1px solid var(--line);
 }
 
 .oxygen-project,
 .construction-project,
+.outboard-project,
+.tractor-project,
 .portfolio-home {
   width: min(100% - 2rem, 48rem);
   padding-block: clamp(1.5rem, 5vw, 3rem);
@@ -139,13 +160,13 @@ section {
 .portfolio-header {
   padding: clamp(1.25rem, 4vw, 2rem);
   border-radius: 0.75rem;
-  background: #193b34;
-  color: #fbfdfb;
+  background: linear-gradient(115deg, var(--navy), #284772);
+  color: var(--header-text);
 }
 
 .portfolio-header p {
   margin: 0 0 0.35rem;
-  color: #c4e0d4;
+  color: var(--header-muted);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -169,6 +190,13 @@ section {
   max-width: none;
   border-radius: 0.75rem;
   color: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.portfolio-projects .project-card:hover,
+.portfolio-projects .project-card:focus-visible {
+  border-color: #9eb4d1;
+  box-shadow: 0 4px 14px #182b4714;
 }
 
 .portfolio-projects .project-card + .project-card {
@@ -178,11 +206,9 @@ section {
 .portfolio-feature .media {
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
 }
 
-.portfolio-card-copy,
-.portfolio-secondary {
+.portfolio-card-copy {
   padding: 1rem 1.25rem;
 }
 
@@ -199,12 +225,14 @@ section {
   line-height: 1.2;
 }
 
-.portfolio-feature .portfolio-portrait {
-  object-fit: contain;
+.portfolio-projects h3 span {
+  color: var(--accent);
+  transition: transform 160ms ease;
 }
 
-.portfolio-projects h3 span {
-  color: #24574c;
+.portfolio-projects .project-card:hover h3 span,
+.portfolio-projects .project-card:focus-visible h3 span {
+  transform: translateX(0.2rem);
 }
 
 .portfolio-projects .project-card:hover h3,
@@ -213,14 +241,28 @@ section {
   text-underline-offset: 0.2em;
 }
 
-@media (min-width: 36rem) {
-  .portfolio-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+.portfolio-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+}
+
+@media (max-width: 35.99rem) {
+  .portfolio-feature .media {
+    aspect-ratio: 1;
+    background: transparent;
   }
 
-  .portfolio-feature .media {
-    height: 100%;
+  .portfolio-card-copy {
+    padding: 0.75rem;
+  }
+
+  .portfolio-feature h3 {
+    font-size: 1.05rem;
+  }
+
+  .portfolio-card-copy p {
+    font-size: 0.875rem;
   }
 }
 
@@ -232,70 +274,98 @@ section {
 .project-photos figure {
   margin: 0;
   overflow: hidden;
-  border: 1px solid #d5e0da;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .project-photos figure img {
   border-radius: 0;
+  background: var(--wash);
+  object-fit: contain;
 }
 
 .project-photos figcaption {
   padding: 0.65rem 1rem;
-  color: #495953;
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
-.outboard-project video {
+.outboard-project .project-media,
+.roof-photo {
   margin-top: 0.75rem;
 }
 
-.outboard-project video,
-.construction-media video {
-  background: #193b34;
+.project-video {
+  max-width: 15rem;
+  height: auto;
+  aspect-ratio: auto;
+  background: var(--navy);
 }
 
 .project-panel {
   margin-top: 1rem;
   padding: clamp(0.85rem, 3vw, 1.25rem);
-  border: 1px solid #d5e0da;
+  border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .project-panel .intro {
   margin-bottom: 0.85rem;
 }
 
-.construction-media {
+.project-media {
   display: grid;
+  align-items: start;
   gap: 0.75rem;
 }
 
-.construction-project img.media {
+.project-media img.media,
+.roof-photo {
   height: auto;
   aspect-ratio: auto;
 }
 
-.construction-media video {
-  max-width: 32rem;
+.roof-photo {
+  max-width: 24rem;
+}
+
+@media (max-width: 35.99rem) {
+  .project-photos img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .oxygen-project .project-photos img {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (min-width: 36rem) {
-  .outboard-project .project-photos {
+  .construction-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .project-media-with-video {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  }
+
+  .moped-photos {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
+  }
+
   .construction-photos,
+  .tractor-photos,
   .outboard-project .outboard-photos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .construction-photos img {
     aspect-ratio: 9 / 16;
-    background: #e4ebe7;
-    object-fit: contain;
+  }
+
+  .tractor-photos img {
+    aspect-ratio: 3 / 4;
   }
 }
 
@@ -305,18 +375,35 @@ section {
   margin: 1rem 0 0;
   padding: 1rem 1.25rem;
   border-radius: 1rem;
-  background: #e4eee8;
+  background: var(--wash);
 }
 
 .oxygen-results dt {
-  color: #3d544b;
+  color: var(--muted);
 }
 
 .oxygen-results dd {
   margin: 0;
-  color: #193b34;
+  color: var(--navy);
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .portfolio-projects .project-card,
+  .portfolio-projects h3 span {
+    transition: none;
+  }
+
+  .portfolio-projects .project-card:hover h3 span,
+  .portfolio-projects .project-card:focus-visible h3 span {
+    transform: none;
+  }
 }
 
 @media (min-width: 36rem) {
