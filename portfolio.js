@@ -1,9 +1,10 @@
 const explorer = document.querySelector('.project-explorer');
 const stage = explorer.querySelector('.orbit-stage');
 const currentLink = explorer.querySelector('.orbit-current');
-const projects = Array.from(document.querySelectorAll('.project-grid .project-card'), card => {
+const projects = Array.from(document.querySelectorAll('.project-grid .project-card img'), image => {
+  const card = image.closest('.project-card');
   const title = card.querySelector('h3').firstChild.textContent.trim();
-  const media = card.querySelector('img').cloneNode();
+  const media = image.cloneNode();
   media.classList.remove('media');
   media.draggable = false;
 

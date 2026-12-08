@@ -153,7 +153,8 @@ a:focus-visible {
 .construction-project,
 .outboard-project,
 .tractor-project,
-.robot-project {
+.robot-project,
+.startup-project {
   width: min(100% - 2rem, 56rem);
   padding-block: clamp(1.5rem, 5vw, 3rem);
 }
@@ -324,6 +325,14 @@ a:focus-visible {
 }
 
 @media (min-width: 36rem) {
+  .startup-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oxygen-project .project-photos {
+    grid-template-columns: minmax(0, 16fr) repeat(2, minmax(0, 9fr));
+  }
+
   .construction-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
