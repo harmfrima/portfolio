@@ -271,7 +271,7 @@ section {
   font-size: clamp(1.8rem, 4.5vw, 2.65rem);
 }
 
-.project-photos figure {
+.project-panel figure {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -279,13 +279,14 @@ section {
   background: var(--surface);
 }
 
+.project-panel figure .media,
 .project-photos figure img {
   border-radius: 0;
   background: var(--wash);
   object-fit: contain;
 }
 
-.project-photos figcaption {
+.project-panel figcaption {
   padding: 0.65rem 1rem;
   color: var(--muted);
   font-size: 0.875rem;
@@ -298,6 +299,9 @@ section {
 
 .project-video {
   max-width: 15rem;
+}
+
+.project-video video {
   height: auto;
   aspect-ratio: auto;
   background: var(--navy);
@@ -322,7 +326,7 @@ section {
 }
 
 .project-media img.media,
-.roof-photo {
+.roof-photo img.media {
   height: auto;
   aspect-ratio: auto;
 }
@@ -350,7 +354,7 @@ section {
     grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
   }
 
-  .moped-photos {
+  .motorcycle-photos {
     grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
   }
 
@@ -369,26 +373,6 @@ section {
   }
 }
 
-.oxygen-results {
-  display: grid;
-  gap: 1rem;
-  margin: 1rem 0 0;
-  padding: 1rem 1.25rem;
-  border-radius: 1rem;
-  background: var(--wash);
-}
-
-.oxygen-results dt {
-  color: var(--muted);
-}
-
-.oxygen-results dd {
-  margin: 0;
-  color: var(--navy);
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 700;
-}
-
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -403,11 +387,5 @@ section {
   .portfolio-projects .project-card:hover h3 span,
   .portfolio-projects .project-card:focus-visible h3 span {
     transform: none;
-  }
-}
-
-@media (min-width: 36rem) {
-  .oxygen-results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
