@@ -12,7 +12,6 @@
 }
 
 .site-nav a,
-.hero-project,
 .primary-link,
 .orbit-current {
   text-decoration: none;
@@ -35,54 +34,19 @@
 }
 
 .site-nav span,
-.hero-project span,
 .orbit-current span {
   color: var(--accent);
 }
 
 .portfolio-hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: clamp(29rem, 43vw, 36rem);
-  overflow: clip;
   border: 1px solid var(--line);
   border-radius: 1.15rem;
-  background: #1b1a17;
-}
-
-.hero-visual,
-.portfolio-hero::before {
-  position: absolute;
-  inset: 0 0 0 auto;
-  height: 100%;
-}
-
-.hero-visual {
-  width: 73%;
-}
-
-.hero-image {
-  position: relative;
-  z-index: -2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 57%;
-}
-
-.portfolio-hero::before {
-  z-index: -1;
-  width: 100%;
-  background: linear-gradient(90deg, #1b1a17 26%, #1b1a17e8 39%, #1b1a1726 67%, transparent 85%),
-    linear-gradient(0deg, #121311b8, transparent 34%);
-  content: "";
+  background: var(--surface);
+  text-align: center;
 }
 
 .hero-copy {
-  padding: clamp(1.5rem, 5vw, 4.25rem);
+  padding: clamp(2.25rem, 6vw, 4.75rem) 1.25rem;
 }
 
 .hero-subtitle {
@@ -96,27 +60,25 @@
 
 .hero-copy h1 {
   margin: 0;
-  font-size: clamp(4rem, 10.3vw, 9.25rem);
+  font-size: clamp(2.8rem, 9vw, 7rem);
   font-weight: 850;
-  line-height: 0.81;
+  line-height: 0.95;
   letter-spacing: -0.065em;
 }
 
 .hero-copy h1 span {
-  display: block;
   color: var(--accent);
 }
 
 .portfolio-intro {
-  max-width: 37ch;
-  margin: 1.35rem 0 1.5rem;
+  max-width: 58ch;
+  margin: 1.15rem auto 1.4rem;
   color: var(--text);
   line-height: 1.6;
   text-wrap: pretty;
 }
 
-.primary-link,
-.hero-project {
+.primary-link {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -126,28 +88,12 @@
   border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 700;
-}
-
-.primary-link {
   background: var(--accent);
   color: var(--page);
 }
 
 .primary-link:hover {
   background: #ffb185;
-}
-
-.hero-project {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  border-color: #ffffff3d;
-  background: #121311e8;
-  color: var(--text);
-}
-
-.hero-project:hover {
-  border-color: var(--accent);
 }
 
 .portfolio-projects {
@@ -296,45 +242,7 @@
     min-height: 3.75rem;
   }
 
-  .portfolio-hero {
-    min-height: 0;
-  }
-
-  .portfolio-hero::before {
-    display: none;
-  }
-
-  .hero-visual {
-    position: relative;
-    width: 100%;
-    height: auto;
-  }
-
-  .hero-image {
-    height: auto;
-    aspect-ratio: 16 / 10;
-  }
-
-  .hero-copy {
-    padding: 1.35rem;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(3rem, 11vw, 5.5rem);
-    line-height: 0.95;
-  }
-
-  .hero-copy h1 span {
-    display: inline;
-  }
-
-  .hero-project {
-    right: 0.65rem;
-    bottom: 0.65rem;
-  }
-
   .portfolio-intro {
-    max-width: none;
     margin-block: 0.85rem 1rem;
   }
 }
