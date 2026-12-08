@@ -154,7 +154,8 @@ a:focus-visible {
 .outboard-project,
 .tractor-project,
 .robot-project,
-.startup-project {
+.startup-project,
+.drone-project {
   width: min(100% - 2rem, 56rem);
   padding-block: clamp(1.5rem, 5vw, 3rem);
 }
@@ -271,6 +272,10 @@ a:focus-visible {
 
 .project-video {
   max-width: 15rem;
+}
+
+.drone-project .project-video {
+  max-width: 24rem;
 }
 
 .project-video video {
