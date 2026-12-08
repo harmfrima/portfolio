@@ -176,6 +176,7 @@ section {
 }
 
 .portfolio-feature .media {
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
@@ -189,12 +190,6 @@ section {
   align-self: center;
 }
 
-.portfolio-card-context {
-  margin-top: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 .portfolio-projects h3 {
   display: flex;
   justify-content: space-between;
@@ -202,10 +197,6 @@ section {
   margin: 0;
   font-size: 1.2rem;
   line-height: 1.2;
-}
-
-.portfolio-card-context + h3 {
-  margin-block: 0.6rem;
 }
 
 .portfolio-feature .portfolio-portrait {
@@ -233,27 +224,9 @@ section {
   }
 }
 
-.oxygen-context {
-  margin: 0 0 0.75rem;
-  color: #c4e0d4;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 .project-header h1 {
   margin-bottom: 0;
   font-size: clamp(1.8rem, 4.5vw, 2.65rem);
-}
-
-.oxygen-lead {
-  margin-top: 0.65rem;
-  max-width: 61ch;
-  color: #e4eee9;
-}
-
-.oxygen-project .project-photos {
-  gap: 1rem;
-  margin-top: 1rem;
 }
 
 .project-photos figure {
@@ -283,7 +256,7 @@ section {
   background: #193b34;
 }
 
-.construction-project section {
+.project-panel {
   margin-top: 1rem;
   padding: clamp(0.85rem, 3vw, 1.25rem);
   border: 1px solid #d5e0da;
@@ -291,7 +264,7 @@ section {
   background: #fff;
 }
 
-.construction-project .intro {
+.project-panel .intro {
   margin-bottom: 0.85rem;
 }
 
@@ -314,7 +287,8 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .construction-photos {
+  .construction-photos,
+  .outboard-project .outboard-photos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -323,20 +297,6 @@ section {
     background: #e4ebe7;
     object-fit: contain;
   }
-}
-
-.oxygen-details {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.oxygen-details section {
-  margin: 0;
-  padding: 1rem 1.25rem;
-  border: 1px solid #d5e0da;
-  border-radius: 1rem;
-  background: #fff;
 }
 
 .oxygen-results {
@@ -360,7 +320,6 @@ section {
 }
 
 @media (min-width: 36rem) {
-  .oxygen-details,
   .oxygen-results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
