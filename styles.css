@@ -1,18 +1,15 @@
 :root {
-  color-scheme: light;
-  --page: #f5f7fb;
-  --surface: #fff;
-  --text: #19263a;
-  --muted: #46566b;
-  --line: #d3deec;
-  --wash: #e8eff8;
-  --line-active: #9eb4d1;
-  --accent: #284f88;
-  --navy: #182b47;
-  --header-text: #f8fbff;
-  --header-muted: #d1e0f5;
-  --radius: 0.875rem;
-  --shadow: 0 2px 6px #182b4708;
+  color-scheme: dark;
+  --page: #121311;
+  --surface: #1b1c19;
+  --text: #f5f1e9;
+  --muted: #c3beb4;
+  --line: #3a3b34;
+  --wash: #242520;
+  --line-active: #b17c5d;
+  --accent: #ff9a61;
+  --radius: 0.75rem;
+  --shadow: 0 8px 24px #0002;
   --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   --interaction-time: 180ms;
   background: var(--page);
@@ -78,10 +75,8 @@ a:focus-visible {
 
 .project-card {
   display: grid;
-  grid-template-columns: minmax(0, clamp(5rem, 24vw, 11rem)) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(0.65rem, 3vw, 1.25rem);
-  padding: clamp(0.55rem, 2vw, 0.75rem);
+  grid-template-rows: auto 1fr;
+  overflow: clip;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -105,8 +100,9 @@ a:focus-visible {
 
 .project-card .media {
   height: auto;
-  aspect-ratio: 4 / 3;
-  border-radius: 0.5rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  object-fit: cover;
 }
 
 .project-photos {
@@ -157,60 +153,27 @@ a:focus-visible {
 .construction-project,
 .outboard-project,
 .tractor-project,
-.robot-project,
-.portfolio-home {
-  width: min(100% - 2rem, 48rem);
+.robot-project {
+  width: min(100% - 2rem, 56rem);
   padding-block: clamp(1.5rem, 5vw, 3rem);
 }
 
-.project-header,
-.portfolio-header {
-  padding: clamp(1.25rem, 4vw, 2rem);
+.project-header {
+  padding: clamp(1.4rem, 5vw, 2.8rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
-  background: linear-gradient(115deg, var(--navy), #284772);
-  color: var(--header-text);
-}
-
-.portfolio-header p {
-  margin: 0 0 0.35rem;
-  color: var(--header-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.portfolio-header h1 {
-  margin: 0;
-  font-size: clamp(2rem, 6vw, 3rem);
-}
-
-.portfolio-header .portfolio-intro {
-  margin: 0.75rem 0 0;
-  color: var(--header-text);
-  font-size: 1rem;
-  font-weight: 400;
-  text-wrap: pretty;
-}
-
-.portfolio-projects {
-  margin-top: 1.5rem;
-}
-
-.portfolio-projects > h2 {
-  margin-bottom: 0.75rem;
+  background: linear-gradient(125deg, #30231c, var(--surface) 72%);
 }
 
 .portfolio-projects .project-card:hover,
 .portfolio-projects .project-card:focus-visible {
   border-color: var(--line-active);
-  box-shadow: 0 4px 14px #182b4714;
-}
-
-.portfolio-projects .project-card + .project-card {
-  margin-top: 0.75rem;
+  box-shadow: 0 12px 26px #0005;
 }
 
 .portfolio-card-copy {
-  padding-right: 0.45rem;
+  padding: 1rem 1.15rem 1.25rem;
 }
 
 .portfolio-projects h3 {
@@ -243,23 +206,9 @@ a:focus-visible {
   text-underline-offset: 0.2em;
 }
 
-@media (max-width: 35.99rem) {
-  .project-card .media {
-    aspect-ratio: 1;
-  }
-
-  .portfolio-projects h3 {
-    font-size: 1.05rem;
-  }
-
-  .portfolio-card-copy p {
-    font-size: 0.875rem;
-  }
-}
-
 .project-header h1 {
   margin-bottom: 0;
-  font-size: clamp(1.8rem, 4.5vw, 2.65rem);
+  font-size: clamp(2rem, 6vw, 3.75rem);
   text-wrap: balance;
 }
 
@@ -326,7 +275,7 @@ a:focus-visible {
 .project-video video {
   height: auto;
   aspect-ratio: auto;
-  background: var(--navy);
+  background: #10110f;
 }
 
 .project-panel {
@@ -411,7 +360,7 @@ a:focus-visible {
     scroll-behavior: smooth;
   }
 
-  .portfolio-header,
+  .portfolio-hero,
   .project-header {
     view-transition-name: portfolio-heading;
   }

@@ -1,0 +1,346 @@
+.home-shell {
+  width: min(100% - 3rem, 78rem);
+  margin-inline: auto;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 4.5rem;
+  gap: 1rem;
+}
+
+.site-nav a,
+.hero-project,
+.primary-link,
+.orbit-current {
+  text-decoration: none;
+}
+
+.site-nav a {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.site-nav a:hover,
+.orbit-current:hover {
+  color: var(--accent);
+}
+
+.wordmark {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-nav span,
+.hero-project span,
+.orbit-current span {
+  color: var(--accent);
+}
+
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(29rem, 43vw, 36rem);
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: #1b1a17;
+}
+
+.hero-visual,
+.portfolio-hero::before {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+}
+
+.hero-visual {
+  width: 73%;
+}
+
+.hero-image {
+  position: relative;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+
+.portfolio-hero::before {
+  z-index: -1;
+  width: 100%;
+  background: linear-gradient(90deg, #1b1a17 26%, #1b1a17e8 39%, #1b1a1726 67%, transparent 85%),
+    linear-gradient(0deg, #121311b8, transparent 34%);
+  content: "";
+}
+
+.hero-copy {
+  padding: clamp(1.5rem, 5vw, 4.25rem);
+}
+
+.hero-subtitle {
+  margin: 0 0 0.85rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(4rem, 10.3vw, 9.25rem);
+  font-weight: 850;
+  line-height: 0.81;
+  letter-spacing: -0.065em;
+}
+
+.hero-copy h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.portfolio-intro {
+  max-width: 37ch;
+  margin: 1.35rem 0 1.5rem;
+  color: var(--text);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.primary-link,
+.hero-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.primary-link {
+  background: var(--accent);
+  color: var(--page);
+}
+
+.primary-link:hover {
+  background: #ffb185;
+}
+
+.hero-project {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  border-color: #ffffff3d;
+  background: #121311e8;
+  color: var(--text);
+}
+
+.hero-project:hover {
+  border-color: var(--accent);
+}
+
+.portfolio-projects {
+  margin-block: clamp(2.5rem, 6vw, 5.5rem) 4rem;
+  scroll-margin-block-start: 1rem;
+}
+
+.portfolio-projects > h2 {
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.1rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.project-explorer {
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 70%, #4b2c21, transparent 62%), var(--surface);
+}
+
+.orbit-stage {
+  position: relative;
+  height: clamp(12rem, 32vw, 26rem);
+  overflow: clip;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background-image: linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: 2.25rem 2.25rem;
+  perspective: 65rem;
+  touch-action: pan-y;
+}
+
+.orbit-card {
+  position: absolute;
+  z-index: var(--depth);
+  top: 50%;
+  left: 50%;
+  width: min(61%, 31rem);
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border: 1px solid #ffffff50;
+  border-radius: 0.65rem;
+  background: var(--wash);
+  box-shadow: 0 16px 42px #0007;
+  opacity: var(--visibility);
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--offset) * clamp(6rem, 20vw, 17rem)), 0, calc(var(--distance) * -7rem))
+    rotateY(calc(var(--offset) * -30deg));
+  transition:
+    transform 460ms var(--motion-ease),
+    opacity 360ms var(--motion-ease),
+    border-color var(--interaction-time) var(--motion-ease);
+}
+
+.orbit-card[data-current],
+.orbit-card:hover {
+  border-color: var(--accent);
+}
+
+.orbit-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.orbit-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem clamp(0.65rem, 3vw, 1.35rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.orbit-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line-active);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.orbit-button:hover {
+  background: var(--wash);
+}
+
+.orbit-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.orbit-current {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.project-card .portrait-preview,
+.orbit-card .portrait-preview {
+  object-fit: contain;
+}
+
+.project-card p {
+  font-size: 0.9rem;
+}
+
+@media (min-width: 35rem) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 55rem) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 74rem) {
+  .project-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .home-shell {
+    width: calc(100% - 1.5rem);
+  }
+
+  .site-nav {
+    min-height: 3.75rem;
+  }
+
+  .portfolio-hero {
+    min-height: 0;
+  }
+
+  .portfolio-hero::before {
+    display: none;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-image {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-copy {
+    padding: 1.35rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(3rem, 11vw, 5.5rem);
+    line-height: 0.95;
+  }
+
+  .hero-copy h1 span {
+    display: inline;
+  }
+
+  .hero-project {
+    right: 0.65rem;
+    bottom: 0.65rem;
+  }
+
+  .portfolio-intro {
+    max-width: none;
+    margin-block: 0.85rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-card {
+    transition: none;
+  }
+}

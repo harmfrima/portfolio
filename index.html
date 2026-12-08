@@ -5,52 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Harm Frima | Personal Mechanical Projects</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="portfolio.css?v=1">
+  <script src="portfolio.js?v=1" defer></script>
 </head>
 <body>
-  <main class="layout portfolio-home">
-    <header class="portfolio-header">
-      <p>Personal Mechanical Projects</p>
-      <h1>Harm Frima</h1>
-      <p class="portfolio-intro">In my spare time, I enjoy working on engines, repairing machinery, and taking on construction projects. Below are a few examples of my hands-on work, including my bachelor’s project and my team’s award-winning apple-picking robot from a TU Delft robotics design competition.</p>
+  <nav class="site-nav home-shell" aria-label="Main navigation">
+    <a class="wordmark" href="index.html">Harm Frima</a>
+    <a href="#projects">Projects <span aria-hidden="true">↘</span></a>
+  </nav>
+  <main class="home-shell portfolio-home">
+    <header class="portfolio-hero">
+      <div class="hero-visual">
+        <img class="hero-image" src="media/apple-picking-robot/WhatsApp%20Image%202026-12-08%20at%2015.13.00.jpeg" width="4000" height="3000" alt="" fetchpriority="high">
+        <a class="hero-project" href="apple-picking-robot.html">Apple Picking Robot <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-subtitle">Personal Mechanical Projects</p>
+        <h1>Harm <span>Frima</span></h1>
+        <p class="portfolio-intro">In my spare time, I work on engines, repair machinery, and take on construction projects. This portfolio also includes my TU Delft bachelor’s project and our award-winning apple-picking robot.</p>
+        <a class="primary-link" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+      </div>
     </header>
-    <section class="portfolio-projects" aria-labelledby="projects-title">
+    <section class="portfolio-projects" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
-      <a class="project-card" href="construction.html">
-        <img class="media" src="media/construction/wc/preview.webp" width="270" height="480" alt="" decoding="async">
-        <div class="portfolio-card-copy">
-          <h3>Construction <span aria-hidden="true">→</span></h3>
-          <p>Renovation, insulation, steelwork, and outdoor projects.</p>
+      <div class="project-explorer" role="group" aria-label="Interactive project carousel" hidden>
+        <div class="orbit-stage" id="orbit-stage"></div>
+        <div class="orbit-controls">
+          <button type="button" class="orbit-button" data-step="-1" aria-controls="orbit-stage" aria-label="Previous project">←</button>
+          <div class="orbit-selection" aria-live="polite">
+            <a class="orbit-current" href="construction.html"></a>
+          </div>
+          <button type="button" class="orbit-button" data-step="1" aria-controls="orbit-stage" aria-label="Next project">→</button>
         </div>
-      </a>
-      <a class="project-card" href="mobile-oxygen-concentrator.html">
-        <img class="media" src="media/mobile-oxygen-concentrator/preview.webp" width="480" height="360" alt="" decoding="async">
-        <div class="portfolio-card-copy">
-          <h3>Mobile Oxygen Concentrator <span aria-hidden="true">→</span></h3>
-          <p>Prototype development and control design.</p>
-        </div>
-      </a>
-      <a class="project-card" href="motors.html">
-        <img class="media" src="media/outboard-motors/preview.webp" width="360" height="480" alt="" decoding="async">
-        <div class="portfolio-card-copy">
-          <h3>Motors <span aria-hidden="true">→</span></h3>
-          <p>Outboard and Tomos motorcycle repairs.</p>
-        </div>
-      </a>
-      <a class="project-card" href="tractor-differential-repair.html">
-        <img class="media" src="media/tractor-differential-repair/preview.webp" width="360" height="480" alt="" decoding="async">
-        <div class="portfolio-card-copy">
-          <h3>Tractor Differential Repair <span aria-hidden="true">→</span></h3>
-          <p>Front-wheel drive repair.</p>
-        </div>
-      </a>
-      <a class="project-card" href="apple-picking-robot.html">
-        <img class="media" src="media/apple-picking-robot/preview.webp" width="480" height="360" alt="" decoding="async">
-        <div class="portfolio-card-copy">
-          <h3>Apple Picking Robot <span aria-hidden="true">→</span></h3>
-          <p>Mobile robot with a fruit-picking arm.</p>
-        </div>
-      </a>
+      </div>
+      <div class="project-grid">
+        <a class="project-card" href="construction.html">
+          <img class="media" src="media/construction/metal-frame/preview.webp" width="720" height="540" alt="" decoding="async">
+          <div class="portfolio-card-copy">
+            <h3>Construction <span aria-hidden="true">→</span></h3>
+            <p>Renovation, insulation, steelwork, and outdoor projects.</p>
+          </div>
+        </a>
+        <a class="project-card" href="mobile-oxygen-concentrator.html">
+          <img class="media" src="media/mobile-oxygen-concentrator/preview.webp" width="480" height="360" alt="" decoding="async">
+          <div class="portfolio-card-copy">
+            <h3>Mobile Oxygen Concentrator <span aria-hidden="true">→</span></h3>
+            <p>Prototype development and control design.</p>
+          </div>
+        </a>
+        <a class="project-card" href="motors.html">
+          <img class="media portrait-preview" src="media/outboard-motors/preview.webp" width="360" height="480" alt="" decoding="async">
+          <div class="portfolio-card-copy">
+            <h3>Motors <span aria-hidden="true">→</span></h3>
+            <p>Outboard and Tomos motorcycle repairs.</p>
+          </div>
+        </a>
+        <a class="project-card" href="tractor-differential-repair.html">
+          <img class="media" src="media/tractor-differential-repair/preview.webp" width="360" height="480" alt="" decoding="async">
+          <div class="portfolio-card-copy">
+            <h3>Tractor Differential Repair <span aria-hidden="true">→</span></h3>
+            <p>Front-wheel drive repair.</p>
+          </div>
+        </a>
+        <a class="project-card" href="apple-picking-robot.html">
+          <img class="media" src="media/apple-picking-robot/preview.webp" width="480" height="360" alt="" decoding="async">
+          <div class="portfolio-card-copy">
+            <h3>Apple Picking Robot <span aria-hidden="true">→</span></h3>
+            <p>Mobile robot with a fruit-picking arm.</p>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
 </body>
